@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Free Consultation — ApnaStyle Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="brand">Apna<span>Style</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Room Lookbook</a>
+            <a href="board.html">Inspiration Board</a>
+            <a href="checklist.html">Makeover Checklist</a>
+            <a href="consultation.html" class="active">Free Consultation</a>
+        </nav>
+        <a href="consultation.html" class="nav-cta">Contact Us</a>
+    </header>
+
+    <div class="page-header-beige">
+        <span class="eyebrow">COMPLIMENTARY 45-MIN DESIGN SESSION</span>
+        <h1>Book Your Free Interior Consultation</h1>
+        <p>Get a personalized 2D furniture layout, curated wood-and-stone material board, and transparent cost estimate.</p>
+    </div>
+
+    <main class="container">
+        <div class="consult-layout">
+            <!-- Left Side: Process & Unique Vastu/Sunlight Orientation Advisor -->
+            <div class="consult-info-col">
+                <h2>What Happens in Your Free Session?</h2>
+                <p class="lead-text">Whether you are styling a single balcony or renovating a full 3BHK home, our architects guide you step-by-step with zero obligation.</p>
+
+                <div class="step-cards">
+                    <div class="step-box">
+                        <span class="step-num">01</span>
+                        <div>
+                            <h4>Floor Plan & Natural Light Audit</h4>
+                            <p>We analyze room dimensions, window orientation, and hidden storage opportunities.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-box">
+                        <span class="step-num">02</span>
+                        <div>
+                            <h4>Bespoke Material & Finish Kit</h4>
+                            <p>Explore natural oak veneers, sandstone laminates, linen upholstery, and brushed brass hardware.</p>
+                        </div>
+                    </div>
+
+                    <div class="step-box">
+                        <span class="step-num">03</span>
+                        <div>
+                            <h4>Itemized Quote & 45-Day Timeline</h4>
+                            <p>Receive a transparent cost breakdown with guaranteed turnkey handover.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unique Feature: Instant Vastu & Sunlight Orientation Advisor -->
+                <div class="vastu-box">
+                    <h4>🧭 Instant Sunlight & Vastu Orientation Guide</h4>
+                    <p>Select your room's primary window facing to get an architectural tip:</p>
+                    <select id="vastuDirectionSelect">
+                        <option value="">-- Choose Room Facing Direction --</option>
+                        <option value="East">East-Facing (Morning Sunlight)</option>
+                        <option value="North">North-Facing (Soft Indirect Light)</option>
+                        <option value="West">West-Facing (Warm Afternoon Sun)</option>
+                        <option value="South">South-Facing (Bright All-Day Light)</option>
+                    </select>
+                    <div id="vastuResult" class="vastu-result" hidden></div>
+                </div>
+            </div>
+
+            <!-- Right Side: Validated Contact Form + Interactive Budget Splitter -->
+            <div class="studio-panel">
+                <h2>Schedule Your Design Call</h2>
+                <p class="sub-muted">All fields marked * are validated before submission.</p>
+
+                <form id="consultForm" novalidate>
+                    <div class="form-field">
+                        <label for="clientName">Full Name *</label>
+                        <input type="text" id="clientName" placeholder="e.g., Sofi Bhattacharya">
+                        <small class="field-error" id="clientNameError"></small>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="clientEmail">Email Address *</label>
+                        <input type="email" id="clientEmail" placeholder="name@example.com">
+                        <small class="field-error" id="clientEmailError"></small>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-field">
+                            <label for="roomType">Space / Property Type *</label>
+                            <select id="roomType">
+                                <option value="">-- Select Space --</option>
+                                <option value="Living & Dining Makeover">Living & Dining Makeover</option>
+                                <option value="Master Bedroom Suite">Master Bedroom Suite</option>
+                                <option value="Modular Kitchen">Modular Kitchen</option>
+                                <option value="Home Workspace / Study">Home Workspace / Study</option>
+                                <option value="Balcony & Patio Styling">Balcony & Patio Styling</option>
+                                <option value="Full 2BHK / 3BHK Home">Full 2BHK / 3BHK Home</option>
+                            </select>
+                            <small class="field-error" id="roomTypeError"></small>
+                        </div>
+
+                        <div class="form-field">
+                            <label for="roomArea">Carpet Area (sq. ft.) *</label>
+                            <input type="number" id="roomArea" placeholder="e.g., 250">
+                            <small class="field-error" id="roomAreaError"></small>
+                        </div>
+                    </div>
+
+                    <!-- Finish Tier Selector -->
+                    <div class="form-field">
+                        <label for="finishTier">Material & Finish Package</label>
+                        <select id="finishTier">
+                            <option value="950">Essential (Matte Laminates & Soft Furnishings)</option>
+                            <option value="1350" selected>Signature (Natural Oak Veneer, Linen & Cove Lighting)</option>
+                            <option value="1850">Luxe (Italian Travertine, Burma Teak & Brass Joinery)</option>
+                        </select>
+                    </div>
+
+                    <!-- UNIQUE FEATURE: Live Room Budget Splitter -->
+                    <div class="budget-splitter-card">
+                        <div class="splitter-header">
+                            <span>Estimated Turnkey Total:</span>
+                            <strong id="liveEstimateValue">Enter sq. ft. above</strong>
+                        </div>
+                        <div id="splitterBars" class="splitter-bars" hidden>
+                            <div class="split-row">
+                                <span>Woodwork & Joinery (45%)</span>
+                                <strong id="woodCost">₹0</strong>
+                            </div>
+                            <div class="split-row">
+                                <span>Furniture & Upholstery (25%)</span>
+                                <strong id="furnCost">₹0</strong>
+                            </div>
+                            <div class="split-row">
+                                <span>Lighting & Electrical (15%)</span>
+                                <strong id="lightCost">₹0</strong>
+                            </div>
+                            <div class="split-row">
+                                <span>Walls, Flooring & Styling (15%)</span>
+                                <strong id="decorCost">₹0</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="budgetNotes">Style Preferences & Timeline Notes *</label>
+                        <textarea id="budgetNotes" rows="3" placeholder="Share your preferred finishes, timeline, or room requirements (min 15 characters)..."></textarea>
+                        <small class="field-error" id="budgetNotesError"></small>
+                    </div>
+
+                    <button type="submit" class="btn-taupe submit-full">Confirm Free Consultation</button>
+
+                    <div id="consultSuccess" class="consult-success-box" hidden></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-copy">
+            <p>© 2026 ApnaStyle Interior Studio. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

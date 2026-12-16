@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ApnaStyle — Creative Interior & Architecture Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Flexbox Navbar -->
+    <header class="navbar">
+        <a href="index.html" class="brand">Apna<span>Style</span></a>
+        <nav class="nav-links">
+            <a href="index.html" class="active">Room Lookbook</a>
+            <a href="board.html">Inspiration Board</a>
+            <a href="checklist.html">Makeover Checklist</a>
+            <a href="consultation.html">Free Consultation</a>
+        </nav>
+        <a href="consultation.html" class="nav-cta">Contact Us</a>
+    </header>
+
+    <!-- Framed Rounded Hero Section -->
+    <section class="hero-wrapper">
+        <div class="hero-banner">
+            <div class="hero-overlay">
+                <h1>We Create Amazing<br>Living Spaces</h1>
+                <p>Bespoke interior architecture, sustainable material palettes, and turnkey home makeovers tailored to your lifestyle.</p>
+                <div class="hero-btns">
+                    <a href="board.html" class="btn-taupe">Explore Inspiration Board</a>
+                    <a href="#before-after-section" class="btn-glass">See Before & After</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main class="container">
+
+        <!-- Architectural About Section -->
+        <section class="about-grid-section">
+            <div class="dual-image-stack">
+                <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=700&auto=format&fit=crop&q=85" alt="Main Studio Interior" class="img-main">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=500&auto=format&fit=crop&q=85" alt="Detail Lounge" class="img-overlap">
+            </div>
+
+            <div class="about-content">
+                <span class="eyebrow">WHO WE ARE</span>
+                <h2>We are a creative Interior and Architecture Design Studio</h2>
+                <p class="muted-para">
+                    At ApnaStyle, we blend timeless architectural proportions with warm natural textures—oak, travertine, linen, and limewash—to craft homes that feel calm, functional, and deeply personal.
+                </p>
+
+                <div class="mini-features-grid">
+                    <div class="mini-feat">
+                        <span class="feat-icon">📐</span>
+                        <div>
+                            <h4>3D Space Designing</h4>
+                            <p>Precision floor layouts optimized for airflow and movement.</p>
+                        </div>
+                    </div>
+                    <div class="mini-feat">
+                        <span class="feat-icon">🏛️</span>
+                        <div>
+                            <h4>Architectural Detailing</h4>
+                            <p>Custom wall paneling, ceiling coves, and bespoke joinery.</p>
+                        </div>
+                    </div>
+                    <div class="mini-feat">
+                        <span class="feat-icon">🧱</span>
+                        <div>
+                            <h4>Material Curation</h4>
+                            <p>Handpicked natural stones, veneers, and durable fabrics.</p>
+                        </div>
+                    </div>
+                    <div class="mini-feat">
+                        <span class="feat-icon">🔑</span>
+                        <div>
+                            <h4>Turnkey Execution</h4>
+                            <p>End-to-end site supervision from civil work to final styling.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- UNIQUE FEATURE 1: Interactive Before & After Room Makeover Slider -->
+        <section id="before-after-section" class="makeover-compare-section">
+            <div class="section-head-center">
+                <span class="eyebrow">REAL TRANSFORMATION STUDIO</span>
+                <h2>Interactive Before & After Room Makeover</h2>
+                <p>Upload or paste your current room photo as "Before", and pick from your Inspiration Board or upload/paste any design as "After".</p>
+            </div>
+
+            <!-- Interactive Controls for Both Before & After -->
+            <div class="ba-control-panel">
+                <div class="ba-control-item">
+                    <label for="beforeFileInput">1. Set "Before" Room Photo (File or URL)</label>
+                    <div class="ba-input-pair">
+                        <input type="file" id="beforeFileInput" accept="image/*" class="ba-file-input">
+                    </div>
+                    <div class="ba-input-pair" style="margin-top: 8px;">
+                        <input type="url" id="beforeUrlInput" placeholder="Or paste Before image URL...">
+                        <button type="button" id="applyBeforeUrlBtn" class="btn-taupe">Set Before</button>
+                    </div>
+                </div>
+
+                <div class="ba-control-item">
+                    <label for="afterBoardSelect">2. Set "After" Design (Board, File, or URL)</label>
+                    <div class="ba-input-pair">
+                        <select id="afterBoardSelect"></select>
+                        <input type="file" id="afterFileInput" accept="image/*" class="ba-file-input">
+                    </div>
+                    <div class="ba-input-pair" style="margin-top: 8px;">
+                        <input type="url" id="afterUrlInput" placeholder="Or paste After image URL...">
+                        <button type="button" id="applyAfterUrlBtn" class="btn-taupe">Set After</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ba-wrapper" id="baContainer">
+                <!-- After Image (Full Background) -->
+                <img id="baAfterImg" src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=1200&auto=format&fit=crop&q=85" alt="After ApnaStyle Makeover" class="ba-img">
+                <span id="baAfterBadge" class="ba-badge after-badge">AFTER • Minimalist Travertine & Oak Lounge</span>
+
+                <!-- Before Image (Clipped Overlay) -->
+                <div class="ba-before-layer" id="baBeforeLayer" style="width: 50%;">
+                    <img id="baBeforeImg" src="https://images.unsplash.com/photo-1513694203232-719a280e022f?w=1200&auto=format&fit=crop&q=80" alt="Before Bare Room" class="ba-img">
+                    <span class="ba-badge before-badge">BEFORE • Your Current Room</span>
+                </div>
+
+                <!-- Vertical Divider Line & Handle -->
+                <div class="ba-divider" id="baDivider" style="left: 50%;">
+                    <div class="ba-handle">⇄</div>
+                </div>
+
+                <!-- Range Input Overlay -->
+                <input type="range" min="5" max="95" value="50" id="baRangeSlider" class="ba-slider-input" aria-label="Slide to compare before and after room makeover">
+            </div>
+        </section>
+
+        <!-- UNIQUE FEATURE 2: Interactive Wall Paint & Flooring Finish Visualizer -->
+        <section id="visualizer-section" class="visualizer-box">
+            <div class="section-head-center">
+                <span class="eyebrow">INTERACTIVE STUDIO TOOL</span>
+                <h2>Live Wall Tone & Flooring Finish Visualizer</h2>
+                <p>Click different wall plaster shades and wood/stone floor finishes to preview live contrast and lighting warmth before finalizing your palette.</p>
+            </div>
+
+            <div class="visualizer-grid">
+                <div id="roomStage" class="room-stage" style="background-color: #f4ece1;">
+                    <div class="stage-window">
+                        <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&auto=format&fit=crop&q=80" alt="Furniture Silhouette">
+                    </div>
+                    <div id="floorStrip" class="floor-strip" style="background-color: #b58d67;">
+                        <span id="activeComboLabel">Wall: Warm Ivory Plaster  |  Floor: Natural European Oak</span>
+                    </div>
+                </div>
+
+                <div class="visualizer-controls">
+                    <div class="control-group">
+                        <h4>1. Select Wall Plaster Shade</h4>
+                        <div class="swatch-options" id="wallSwatches">
+                            <button type="button" class="vis-btn active" data-wall="#f4ece1" data-name="Warm Ivory Plaster">
+                                <i style="background:#f4ece1;"></i> Warm Ivory
+                            </button>
+                            <button type="button" class="vis-btn" data-wall="#dfd0be" data-name="Sandstone Beige">
+                                <i style="background:#dfd0be;"></i> Sandstone Beige
+                            </button>
+                            <button type="button" class="vis-btn" data-wall="#c9b8a6" data-name="Muted Taupe">
+                                <i style="background:#c9b8a6;"></i> Muted Taupe
+                            </button>
+                            <button type="button" class="vis-btn" data-wall="#cfd6cc" data-name="Soft Sage Clay">
+                                <i style="background:#cfd6cc;"></i> Soft Sage Clay
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="control-group">
+                        <h4>2. Select Flooring Material</h4>
+                        <div class="swatch-options" id="floorSwatches">
+                            <button type="button" class="vis-btn active" data-floor="#b58d67" data-name="Natural European Oak">
+                                <i style="background:#b58d67;"></i> Natural Oak
+                            </button>
+                            <button type="button" class="vis-btn" data-floor="#6e5039" data-name="Smoked Burma Walnut">
+                                <i style="background:#6e5039;"></i> Smoked Walnut
+                            </button>
+                            <button type="button" class="vis-btn" data-floor="#d8cfc4" data-name="Honed Travertine Stone">
+                                <i style="background:#d8cfc4;"></i> Travertine Stone
+                            </button>
+                            <button type="button" class="vis-btn" data-floor="#4a4643" data-name="Matte Charcoal Slate">
+                                <i style="background:#4a4643;"></i> Charcoal Slate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="designer-tip-card">
+                        <strong>Architect's Pairing Note:</strong>
+                        <p id="pairingAdvice">Warm Ivory walls paired with Natural European Oak maximize daylight reflection and make compact rooms feel 20% more spacious.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Signature Room Lookbook (Clickable for Full Specs Modal) -->
+        <section id="lookbook-section" class="section-block">
+            <div class="section-head-row">
+                <div>
+                    <span class="eyebrow">CURATED PORTFOLIO</span>
+                    <h2>Latest Room Lookbook</h2>
+                </div>
+                <p>Click any room card to inspect dimensions, materials, and lighting plans.</p>
+            </div>
+
+            <div class="lookbook-grid">
+                <article class="lookbook-card"
+                    data-title="Sandstone & Bouclé Living Lounge"
+                    data-room="Living Room"
+                    data-img="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=800&auto=format&fit=crop&q=85"
+                    data-desc="Designed for effortless gatherings, this living room pairs fluted oak wall panels with low-profile bouclé seating, honed travertine tables, and warm concealed cove lighting."
+                    data-dimensions="Ideal Area: 220 – 320 sq. ft."
+                    data-materials="European Oak Veneer, Belgian Linen, Honed Travertine, Brushed Brass"
+                    data-lighting="2700K Warm Recessed Spots + Frosted Glass Pendant"
+                    data-cost="₹1,85,000 – ₹2,40,000">
+                    <div class="card-thumb">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?w=700&auto=format&fit=crop&q=80" alt="Living Room">
+                        <span class="room-pill">Living Room</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Sandstone & Bouclé Lounge</h3>
+                        <p>Earthy linen upholstery, fluted oak media wall, and layered ambient lighting.</p>
+                        <span class="view-details-link">Inspect Full Specs →</span>
+                    </div>
+                </article>
+
+                <article class="lookbook-card"
+                    data-title="Acoustic Teak Home Studio"
+                    data-room="Home Workspace"
+                    data-img="https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=800&auto=format&fit=crop&q=85"
+                    data-desc="An ergonomic, distraction-free home studio engineered with acoustic timber slats, a solid teak floating desk, and glare-free task illumination."
+                    data-dimensions="Ideal Area: 90 – 140 sq. ft."
+                    data-materials="Solid Burma Teak, Acoustic Felt Slats, Saddle Leather, Matte Bronze"
+                    data-lighting="4000K Glare-Free Desk Bar + Warm Bookshelf LEDs"
+                    data-cost="₹75,000 – ₹1,10,000">
+                    <div class="card-thumb">
+                        <img src="https://images.unsplash.com/photo-1593062096033-9a26b09da705?w=700&auto=format&fit=crop&q=80" alt="Workspace">
+                        <span class="room-pill">Home Workspace</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Acoustic Teak Home Studio</h3>
+                        <p>Solid teak desk, acoustic slatted accent wall, and concealed cable management.</p>
+                        <span class="view-details-link">Inspect Full Specs →</span>
+                    </div>
+                </article>
+
+                <article class="lookbook-card"
+                    data-title="Terracotta & Rattan Patio Retreat"
+                    data-room="Balcony & Patio"
+                    data-img="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&auto=format&fit=crop&q=85"
+                    data-desc="Transform an urban balcony into a serene outdoor lounge using interlocking teak deck tiles, handwoven rattan chairs, and terracotta planters."
+                    data-dimensions="Ideal Area: 55 – 95 sq. ft."
+                    data-materials="Weatherproof Teak Decking, Natural Rattan, Clay Terracotta, Outdoor Linen"
+                    data-lighting="Warm Filament String Lights + Brass Wall Sconces"
+                    data-cost="₹45,000 – ₹68,000">
+                    <div class="card-thumb">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=700&auto=format&fit=crop&q=80" alt="Balcony">
+                        <span class="room-pill">Balcony & Patio</span>
+                    </div>
+                    <div class="card-info">
+                        <h3>Terracotta & Rattan Patio</h3>
+                        <p>Interlocking wood deck flooring, woven cane seating, and warm lantern glow.</p>
+                        <span class="view-details-link">Inspect Full Specs →</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Full-Width Warm Beige Band: Our Speciality Services -->
+    <section class="beige-services-band">
+        <div class="container">
+            <div class="section-head-center">
+                <span class="eyebrow">WHAT WE DELIVER</span>
+                <h2>Our Speciality Services</h2>
+            </div>
+
+            <div class="services-4-grid">
+                <div class="service-tile">
+                    <div class="tile-icon">🏛️</div>
+                    <h4>Design Consultation</h4>
+                    <p>1-on-1 spatial audits, moodboards, and architectural concept planning.</p>
+                </div>
+                <div class="service-tile">
+                    <div class="tile-icon">🔨</div>
+                    <h4>Civil & Woodwork</h4>
+                    <p>Precision false ceilings, custom wardrobes, and modular kitchen joinery.</p>
+                </div>
+                <div class="service-tile">
+                    <div class="tile-icon">🏡</div>
+                    <h4>Full Home Renovation</h4>
+                    <p>Complete structural remodeling with modern plumbing and smart lighting.</p>
+                </div>
+                <div class="service-tile">
+                    <div class="tile-icon">🛋️</div>
+                    <h4>Bespoke Styling</h4>
+                    <p>Curated furniture, rugs, drapery, and art placement for final handover.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architectural Metrics Bar -->
+    <section class="container metrics-strip">
+        <div>
+            <h3>450+</h3>
+            <p>Completed Homes</p>
+        </div>
+        <div>
+            <h3>18+</h3>
+            <p>Design Awards</p>
+        </div>
+        <div>
+            <h3>35+</h3>
+            <p>In-House Architects</p>
+        </div>
+        <div>
+            <h3>10+</h3>
+            <p>Years of Craft</p>
+        </div>
+    </section>
+
+    <!-- Room Details Modal -->
+    <div id="roomModal" class="modal-backdrop" hidden>
+        <div class="modal-card">
+            <button type="button" id="closeModalBtn" class="modal-close">✕</button>
+            <img id="modalImg" src="" alt="Room Preview">
+            <div class="modal-body">
+                <span id="modalRoomTag" class="room-pill-inline"></span>
+                <h2 id="modalTitle"></h2>
+                <p id="modalDesc" class="modal-desc"></p>
+                <div class="modal-specs-grid">
+                    <div class="spec-item">
+                        <strong>📐 Space Dimensions</strong>
+                        <span id="modalDimensions"></span>
+                    </div>
+                    <div class="spec-item">
+                        <strong>🪵 Key Materials</strong>
+                        <span id="modalMaterials"></span>
+                    </div>
+                    <div class="spec-item">
+                        <strong>💡 Lighting Plan</strong>
+                        <span id="modalLighting"></span>
+                    </div>
+                    <div class="spec-item">
+                        <strong>💰 Estimated Budget</strong>
+                        <span id="modalCost"></span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <a href="consultation.html" class="btn-taupe">Book This Style Consultation</a>
+                    <a href="board.html" class="btn-outline-taupe">Save to Inspiration Board</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-brand">
+                <h3>Apna<span>Style</span></h3>
+                <p>Creative Interior Architecture & Bespoke Home Makeovers.</p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Room Lookbook</a>
+                <a href="board.html">Inspiration Board</a>
+                <a href="checklist.html">Makeover Checklist</a>
+                <a href="consultation.html">Free Consultation</a>
+            </div>
+        </div>
+        <div class="footer-copy">
+            <p>© 2026 ApnaStyle Interior Studio. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

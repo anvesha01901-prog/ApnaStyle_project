@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inspiration Board — ApnaStyle Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <a href="index.html" class="brand">Apna<span>Style</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Room Lookbook</a>
+            <a href="board.html" class="active">Inspiration Board</a>
+            <a href="checklist.html">Makeover Checklist</a>
+            <a href="consultation.html">Free Consultation</a>
+        </nav>
+        <a href="consultation.html" class="nav-cta">Contact Us</a>
+    </header>
+
+    <div class="page-header-beige">
+        <span class="eyebrow">DYNAMIC MOODBOARD CURATOR</span>
+        <h1>Client Room Inspiration Board (<span id="boardCount">4</span> Saved)</h1>
+        <p>Pin your favorite architectural concepts, filter by room zone, or click "Test in Before/After" on any card to preview it on your room.</p>
+    </div>
+
+    <main class="container">
+        <!-- Category Filter Bar -->
+        <div class="filter-bar" id="filterBar">
+            <button type="button" class="filter-btn active" data-filter="All">All Rooms</button>
+            <button type="button" class="filter-btn" data-filter="Living Room">Living Room</button>
+            <button type="button" class="filter-btn" data-filter="Master Bedroom">Master Bedroom</button>
+            <button type="button" class="filter-btn" data-filter="Kitchen & Dining">Kitchen & Dining</button>
+            <button type="button" class="filter-btn" data-filter="Workspace">Workspace</button>
+            <button type="button" class="filter-btn" data-filter="Balcony">Balcony</button>
+        </div>
+
+        <!-- Add Custom Design Panel -->
+        <div class="control-box">
+            <div class="control-inputs">
+                <input type="text" id="designTitleInput" placeholder="Design Concept Name (e.g., Japandi Reading Nook)">
+
+                <select id="designRoomSelect">
+                    <option value="Living Room">Living Room</option>
+                    <option value="Master Bedroom">Master Bedroom</option>
+                    <option value="Kitchen & Dining">Kitchen & Dining</option>
+                    <option value="Workspace">Workspace</option>
+                    <option value="Balcony">Balcony</option>
+                    <option value="Kids Room">Kids Room</option>
+                    <option value="Foyer & Entrance">Foyer & Entrance</option>
+                    <option value="CUSTOM">+ Add Custom Room Type...</option>
+                </select>
+
+                <input type="text" id="customRoomInput" placeholder="Enter your custom room name..." hidden>
+
+                <input type="url" id="designUrlInput" placeholder="Paste Image URL (https://...)">
+                <button type="button" id="addDesignBtn" class="btn-taupe">+ Pin to Board</button>
+            </div>
+
+            <div class="quick-presets">
+                <span>One-Click Studio Presets:</span>
+                <button type="button" class="preset-chip" data-title="Warm Oak Dining Suite" data-room="Kitchen & Dining" data-url="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=900&auto=format&fit=crop&q=85">+ Oak Dining</button>
+                <button type="button" class="preset-chip" data-title="Linen & Cane Bedroom" data-room="Master Bedroom" data-url="https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?w=900&auto=format&fit=crop&q=85">+ Linen Bedroom</button>
+                <button type="button" class="preset-chip" data-title="Sunlit Reading Corner" data-room="Living Room" data-url="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=900&auto=format&fit=crop&q=85">+ Reading Corner</button>
+            </div>
+            <p id="boardError" class="inline-error"></p>
+        </div>
+
+        <!-- CSS Grid Inspiration Gallery (Populated & Synced via JS) -->
+        <div id="inspirationGrid" class="inspiration-grid"></div>
+    </main>
+
+    <footer>
+        <div class="footer-copy">
+            <p>© 2026 ApnaStyle Interior Studio. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

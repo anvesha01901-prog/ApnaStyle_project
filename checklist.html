@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Makeover Checklist — ApnaStyle Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Flexbox Navbar -->
+    <header class="navbar">
+        <a href="index.html" class="brand">Apna<span>Style</span></a>
+        <nav class="nav-links">
+            <a href="index.html">Room Lookbook</a>
+            <a href="board.html">Inspiration Board</a>
+            <a href="checklist.html" class="active">Makeover Checklist</a>
+            <a href="consultation.html">Free Consultation</a>
+        </nav>
+        <a href="consultation.html" class="nav-cta">Contact Us</a>
+    </header>
+
+    <!-- Centered Beige Banner -->
+    <div class="page-header-beige">
+        <span class="eyebrow">RENOVATION & PROCUREMENT TRACKER</span>
+        <h1>Home Makeover & Shopping Checklist</h1>
+        <p>Add room measurements or furniture orders, tick off completed items to strike them out, and monitor live progress.</p>
+    </div>
+
+    <main class="container narrow-container">
+        <div class="studio-panel">
+            <!-- Live Progress Meter -->
+            <div class="progress-wrapper">
+                <div class="progress-labels">
+                    <span id="progressText">1 of 4 Tasks Completed</span>
+                    <strong id="progressPercent">25%</strong>
+                </div>
+                <div class="progress-track">
+                    <div id="progressFill" class="progress-fill" style="width: 25%;"></div>
+                </div>
+            </div>
+
+            <!-- Add New Task Bar (Properly Styled Taupe Pill Button) -->
+            <div class="checklist-controls">
+                <input type="text" id="checklistInput" placeholder="Add makeover task (e.g., Order oak dining chairs)...">
+                <select id="checklistZone">
+                    <option value="Living">Living</option>
+                    <option value="Bedroom">Bedroom</option>
+                    <option value="Kitchen">Kitchen</option>
+                    <option value="Study">Study</option>
+                    <option value="Balcony">Balcony</option>
+                    <option value="Lighting">Lighting</option>
+                </select>
+                <button type="button" id="addChecklistBtn" class="btn-taupe">+ Add Task</button>
+            </div>
+            <p id="checklistError" class="inline-error"></p>
+
+            <!-- Toolbar -->
+            <div class="checklist-toolbar">
+                <span>Click any checkbox or task text to cross it off:</span>
+                <button type="button" id="clearCompletedBtn" class="text-danger-btn">Clear Completed Tasks</button>
+            </div>
+
+            <!-- Dynamic Checklist UL -->
+            <ul id="checklistItems" class="checklist-ul">
+                <li class="check-item completed">
+                    <label class="check-left">
+                        <input type="checkbox" class="task-checkbox" checked>
+                        <span class="check-label">Finalize Sandstone & Warm Ivory wall paint swatches</span>
+                    </label>
+                    <div class="check-right">
+                        <span class="zone-badge">Living</span>
+                        <button type="button" class="del-task-btn" title="Delete Task">✕</button>
+                    </div>
+                </li>
+
+                <li class="check-item">
+                    <label class="check-left">
+                        <input type="checkbox" class="task-checkbox">
+                        <span class="check-label">Measure living room sofa wall (12ft x 9ft)</span>
+                    </label>
+                    <div class="check-right">
+                        <span class="zone-badge">Living</span>
+                        <button type="button" class="del-task-btn" title="Delete Task">✕</button>
+                    </div>
+                </li>
+
+                <li class="check-item">
+                    <label class="check-left">
+                        <input type="checkbox" class="task-checkbox">
+                        <span class="check-label">Order 2 warm rattan pendant lights for balcony corner</span>
+                    </label>
+                    <div class="check-right">
+                        <span class="zone-badge">Lighting</span>
+                        <button type="button" class="del-task-btn" title="Delete Task">✕</button>
+                    </div>
+                </li>
+
+                <li class="check-item">
+                    <label class="check-left">
+                        <input type="checkbox" class="task-checkbox">
+                        <span class="check-label">Confirm natural oak laminate samples with carpenter</span>
+                    </label>
+                    <div class="check-right">
+                        <span class="zone-badge">Bedroom</span>
+                        <button type="button" class="del-task-btn" title="Delete Task">✕</button>
+                    </div>
+                </li>
+            </ul>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-copy">
+            <p>© 2026 ApnaStyle Interior Studio. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
